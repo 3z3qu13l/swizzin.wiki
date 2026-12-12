@@ -15,11 +15,15 @@ The two latest long-term support releases of each distribution:
 
 On amd64 (x86_64) and arm64 (aarch64) only. The installer stops on any other system or architecture.
 
+[![The swizdash dashboard: storage, CPU and memory, active downloads and the apps to open](images/swizdash-home.png)](Dashboard)
+
+*The [dashboard](Dashboard) of this fork, `box install swizdash` (made-up data).*
+
 ## Pages
 
 - [Installation](Installation): quick start, advanced and unattended setup.
 - [App catalog](App-catalog): every app `box` can install, by category, with its web address.
-- [The box command](The-box-command): install, remove, upgrade, test, users and passwords.
+- [The box commands](The-box-commands): install, remove, upgrade, test, users and passwords.
 - [Updating and uninstalling](Updating-and-uninstalling): `box update`, `box upgrade --all`, `box uninstall`, security updates.
 - [The dashboard (swizdash)](Dashboard): the web dashboard of this fork.
 - [What's different in this fork](Whats-different-in-this-fork)

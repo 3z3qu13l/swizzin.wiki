@@ -3,7 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [App catalog](App-catalog)
-- [The box command](The-box-command)
+- [The box commands](The-box-commands)
 - [Updating and uninstalling](Updating-and-uninstalling)
 - [The dashboard (swizdash)](Dashboard)
 - [What's different in this fork](Whats-different-in-this-fork)

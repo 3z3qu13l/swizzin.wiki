@@ -1,4 +1,4 @@
-# The box command
+# The box commands
 
 `box` manages your seedbox once swizzin is installed. Run it as root. `box help` prints the list below on the server; `box` alone opens a menu to install or remove apps.
 

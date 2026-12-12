@@ -21,7 +21,7 @@ The installer asks its questions in text menus: arrow keys to move, Tab to go to
 2. the clients and core features (nginx, rTorrent, Deluge, qBittorrent, Transmission, the panel, autobrr, vsftpd, FFmpeg, quota), then a web interface for rTorrent (ruTorrent, Flood) when you picked it;
 3. any other app from the [App catalog](App-catalog).
 
-You can add or remove apps later with [`box`](The-box-command).
+You can add or remove apps later with [`box`](The-box-commands).
 
 > The one-line installers `bash <(wget -qO - s5n.sh)` and `bash <(curl -sL s5n.sh)` found in swizzin's own documentation install **upstream** swizzin, not this fork. Clone this fork to `/etc/swizzin` first, as above: `setup.sh` keeps it, and `box update` then follows this fork. Do not add `--local`: it turns off `box update`.
 
@@ -79,6 +79,6 @@ bash swizzin/setup.sh --local
 ## After the install
 
 - Open `https://<your server>/` and log in with the master user. Each app's address is in the [App catalog](App-catalog).
-- Add users with `box adduser <name>`, and more apps with `box install <app>`: see [The box command](The-box-command).
+- Add users with `box adduser <name>`, and more apps with `box install <app>`: see [The box commands](The-box-commands).
 - Check that the system's security updates are on: see [Updating and uninstalling](Updating-and-uninstalling#security-updates-of-the-system).
 - For a real TLS certificate, point a domain at the server and run `box install letsencrypt`.

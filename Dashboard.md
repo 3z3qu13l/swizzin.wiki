@@ -2,6 +2,8 @@
 
 swizdash is a modern web dashboard for swizzin, made for this fork. Your server, your apps and your torrents on one page, behind the swizzin login of the master user. Its code is in [3z3qu13l/swizzin-dashboard](https://github.com/3z3qu13l/swizzin-dashboard).
 
+![swizdash home page: storage, CPU and memory, active downloads and the apps to open](images/swizdash-home.png)
+
 ## What it does
 
 | Page | What you get |
@@ -13,7 +15,13 @@ swizdash is a modern web dashboard for swizzin, made for this fork. Your server,
 | **Downloads** | Every torrent of rTorrent, qBittorrent, Transmission and Deluge, for every user, read only, filtered by status or client. |
 | **Your way** | Two layouts (Atelier, a side menu with your apps one click away, or Mosaïque, a board of widgets), five glass themes, panel opacity and header blur. Search any app from the header. |
 
-Screenshots are in the dashboard's [README](https://github.com/3z3qu13l/swizzin-dashboard#readme).
+| System | Apps |
+|---|---|
+| ![System page: live usage, processor, memory and history](images/swizdash-system.png) | ![Apps page: installed apps with their status, version and port](images/swizdash-apps.png) |
+
+![Downloads page: the torrents of every client, with status, progress and ratio](images/swizdash-downloads.png)
+
+The screenshots use made-up data: the user, torrents, disks and numbers are not from a real server.
 
 ## Install
 
