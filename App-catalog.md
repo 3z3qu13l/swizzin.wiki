@@ -76,8 +76,8 @@ With nginx, what each torrent client downloaded can also be browsed and download
 
 | App | What it is | Web address | Notes |
 |---|---|---|---|
-| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/nzbget.png" alt="" width="20">&nbsp;[**NZBGet**](https://github.com/nzbgetcom/nzbget)<br>`nzbget` | An efficient Usenet downloader | `/nzbget/` | One per user |
-| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/sabnzbd.png" alt="" width="20">&nbsp;[**SABnzbd**](https://github.com/sabnzbd/sabnzbd)<br>`sabnzbd` | A Usenet downloader | `/sabnzbd/` | Its own login (the master's) |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/nzbget.png" alt="" width="20">&nbsp;[**NZBGet**](https://github.com/nzbgetcom/nzbget)<br>`nzbget` | An efficient Usenet downloader | `/nzbget/` | One per user; each user's NZBGet has its own random password, which nginx sends for you after the site password |
+| <img src="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/sabnzbd.png" alt="" width="20">&nbsp;[**SABnzbd**](https://github.com/sabnzbd/sabnzbd)<br>`sabnzbd` | A Usenet downloader | `/sabnzbd/` | Its own login (the master's), asked after the site password |
 
 ## File Management
 
