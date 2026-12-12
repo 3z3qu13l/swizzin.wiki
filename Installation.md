@@ -18,7 +18,7 @@ bash /etc/swizzin/setup.sh && . ~/.bashrc
 The installer asks its questions in text menus: arrow keys to move, Tab to go to the next field, Space to select, Enter to confirm. It asks for:
 
 1. the master user and their password: this account logs in to every app;
-2. the clients and core features (nginx, rTorrent, Deluge, qBittorrent, Transmission, the panel, autobrr, vsftpd, FFmpeg, quota), then a web interface for rTorrent (ruTorrent, Flood) when you picked it;
+2. the clients and core features (nginx, rTorrent, Deluge, qBittorrent, Transmission, swizdash, autobrr, vsftpd, FFmpeg, quota), then a web interface for rTorrent (ruTorrent, Flood) when you picked it;
 3. any other app from the [App catalog](App-catalog).
 
 You can add or remove apps later with [`box`](The-box-commands).
@@ -45,7 +45,7 @@ You can add or remove apps later with [`box`](The-box-commands).
 Example: master user, password and apps given on the command line:
 
 ```bash
-bash /etc/swizzin/setup.sh --unattend qbittorrent nginx panel --user <name> --pass '<password>'
+bash /etc/swizzin/setup.sh --unattend qbittorrent nginx swizdash --user <name> --pass '<password>'
 ```
 
 nginx and the torrent clients (rTorrent, Deluge, qBittorrent) are installed first, whatever the order you give.
@@ -61,7 +61,7 @@ bash /etc/swizzin/setup.sh --env /root/swizzin.env
 Start from [`unattended.example.env`](https://github.com/3z3qu13l/swizzin/blob/master/unattended.example.env) in the repository. The file is read by bash: quote values that hold spaces or `$` in single quotes. It holds:
 
 - `user` and `pass`: the master user;
-- `packages`: the apps to install, separated by colons, for example `packages=nginx:panel:transmission:letsencrypt`;
+- `packages`: the apps to install, separated by colons, for example `packages=nginx:swizdash:transmission:letsencrypt`;
 - the answers to each app's questions, for example `RTORRENT_VERSION`, `QBITTORRENT_VERSION`, `DELUGE_VERSION`, `TRANSMISSION_SOURCE`, the Let's Encrypt settings (`LE_HOSTNAME`, `LE_DEFAULTCONF`, Cloudflare), `DUCKDNS_SUBDOMAIN` and `DUCKDNS_TOKEN`, `PLEX_CLAIM`, `WIREGUARD_INTERFACE`, `QUOTA_MOUNT` and `QUOTA_SIZE`;
 - what `box remove` does with an app's data without asking (`<APP>_PURGE=yes` deletes it, `no` keeps it), and what to do when two apps cannot run together (`MEDUSA_DISABLE_OTHER`, `EMBY_DISABLE_OTHER`...).
 
@@ -78,7 +78,7 @@ bash swizzin/setup.sh --local
 
 ## After the install
 
-- Open `https://<your server>/` and log in with the master user. Each app's address is in the [App catalog](App-catalog). For a web page to manage the server, see [swizdash or the panel?](Dashboard#swizdash-or-the-panel): swizdash is for the master user, the panel for every user.
+- Open `https://<your server>/` and log in with the master user. Each app's address is in the [App catalog](App-catalog). For a web page to manage the server, install [swizdash](Dashboard): every user logs in to it, the master manages the server, the others their own apps.
 - Add users with `box adduser <name>`, and more apps with `box install <app>`: see [The box commands](The-box-commands).
 - Check that the system's security updates are on: see [Updating and uninstalling](Updating-and-uninstalling#security-updates-of-the-system).
 - For a real TLS certificate, point a domain at the server and run `box install letsencrypt`.

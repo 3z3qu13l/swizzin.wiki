@@ -1,24 +1,21 @@
 # The dashboard (swizdash)
 
-swizdash is a modern web dashboard for swizzin, made for this fork. Your server, your apps and your torrents on one page, behind the swizzin login of the master user. Its code is in [3z3qu13l/swizzin-dashboard](https://github.com/3z3qu13l/swizzin-dashboard).
+swizdash is a modern web dashboard for swizzin, made for this fork. Your server, your apps and your torrents on one page, behind the swizzin login: the master user manages the server, every other user their own apps. Its code is in [3z3qu13l/swizzin-dashboard](https://github.com/3z3qu13l/swizzin-dashboard).
 
 ![swizdash home page: storage, CPU and memory, active downloads and the apps to open](images/swizdash-home.png)
 
-## swizdash or the panel?
+## Who logs in
 
-swizzin has two web interfaces, for two kinds of people.
+Every swizzin user, with their own password. It replaces the original swizzin panel, which this fork no longer installs.
 
-| | swizdash | The swizzin panel |
+| | The master user | Another user |
 |---|---|---|
-| Who logs in | The master user only | Every user, with their own password |
-| What they see | The whole server: every app, every user's torrents, the system | Their own apps, disk, quota and traffic |
-| What they can do | Install, remove, upgrade, start and stop any app, read logs | Restart their own apps |
-| Address | Its own port, `https://<your server>:8444` | `https://<your server>/` |
-| Install | `box install swizdash` | `box install panel` |
+| Apps | Every app: install, remove, upgrade, start, stop, logs, files and API keys | Only their own (their rTorrent, Deluge, qBittorrent…, ruTorrent and the download listings): start, stop, restart, open, logs |
+| Torrents and quota | Every user's | Their own |
+| Server | System, Updates, reboot, processes, disks, Fail2Ban | The CPU, memory and network load |
 
-- **Alone on the server?** swizdash is enough.
-- **Other users?** Install both: the other users cannot log in to swizdash, and the panel is their page.
-- **Why its own port?** swizdash runs actions as root. It refuses requests that do not come from its own address, and the apps on the main site (`https://<your server>/...`) must not share that address: a flaw in one of them could otherwise drive swizdash with the master's login.
+- **Another user cannot install anything.** The master installs the apps; an app that runs one copy per user (rTorrent, Deluge, qBittorrent…) gives every user their own.
+- **Why its own port?** swizdash runs actions as root. It refuses requests that do not come from its own address, and the apps on the main site (`https://<your server>/...`) must not share that address: a flaw in one of them could otherwise drive swizdash with a user's login.
 
 ## What it does
 
@@ -47,7 +44,7 @@ On a swizzin server installed from this fork:
 box install swizdash
 ```
 
-It needs nginx. The address is printed at the end: `https://<your server>:8444` unless that port is taken. Log in with the master user: other users cannot (see [swizdash or the panel?](#swizdash-or-the-panel)).
+It needs nginx. The address is printed at the end: `https://<your server>:8444` unless that port is taken. Every user logs in with their own swizzin password (see [Who logs in](#who-logs-in)).
 
 - `box upgrade swizdash` installs the swizdash release this fork pins, after `box update`.
 - `box remove swizdash` removes it. The settings backups it made (below) stay in `/var/backups/swizdash`.

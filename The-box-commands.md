@@ -48,6 +48,6 @@ swizzin has one **master** user, created by the installer, and any number of oth
 
 - most apps with a `/<path>/` address go back to a port of their own, printed with a warning: their passwords then cross the network without encryption;
 - ruTorrent and Organizr are removed with nginx (Organizr's files are kept in `/root/organizr-saved`);
-- apps that need nginx (Dispatcharr, Seerr, Maintainerr, Nextcloud, transfer.sh, Netdata, the panel, swizdash) keep running but can no longer be reached, and say so.
+- apps that need nginx (Dispatcharr, Seerr, Maintainerr, Nextcloud, transfer.sh, Netdata, swizdash) keep running but can no longer be reached, and say so.
 
 `box install nginx` puts the apps back behind the site.
