@@ -78,7 +78,7 @@ bash swizzin/setup.sh --local
 
 ## After the install
 
-- Open `https://<your server>/` and log in with the master user. Each app's address is in the [App catalog](App-catalog).
+- Open `https://<your server>/` and log in with the master user. Each app's address is in the [App catalog](App-catalog). For a web page to manage the server, see [swizdash or the panel?](Dashboard#swizdash-or-the-panel): swizdash is for the master user, the panel for every user.
 - Add users with `box adduser <name>`, and more apps with `box install <app>`: see [The box commands](The-box-commands).
 - Check that the system's security updates are on: see [Updating and uninstalling](Updating-and-uninstalling#security-updates-of-the-system).
 - For a real TLS certificate, point a domain at the server and run `box install letsencrypt`.

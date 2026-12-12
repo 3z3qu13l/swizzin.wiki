@@ -4,6 +4,22 @@ swizdash is a modern web dashboard for swizzin, made for this fork. Your server,
 
 ![swizdash home page: storage, CPU and memory, active downloads and the apps to open](images/swizdash-home.png)
 
+## swizdash or the panel?
+
+swizzin has two web interfaces, for two kinds of people.
+
+| | swizdash | The swizzin panel |
+|---|---|---|
+| Who logs in | The master user only | Every user, with their own password |
+| What they see | The whole server: every app, every user's torrents, the system | Their own apps, disk, quota and traffic |
+| What they can do | Install, remove, upgrade, start and stop any app, read logs | Restart their own apps |
+| Address | Its own port, `https://<your server>:8444` | `https://<your server>/` |
+| Install | `box install swizdash` | `box install panel` |
+
+- **Alone on the server?** swizdash is enough.
+- **Other users?** Install both: the other users cannot log in to swizdash, and the panel is their page.
+- **Why its own port?** swizdash runs actions as root. It refuses requests that do not come from its own address, and the apps on the main site (`https://<your server>/...`) must not share that address: a flaw in one of them could otherwise drive swizdash with the master's login.
+
 ## What it does
 
 | Page | What you get |
@@ -31,7 +47,7 @@ On a swizzin server installed from this fork:
 box install swizdash
 ```
 
-It needs nginx. The address is printed at the end: `https://<your server>:8444` unless that port is taken. Log in with the master user.
+It needs nginx. The address is printed at the end: `https://<your server>:8444` unless that port is taken. Log in with the master user: other users cannot (see [swizdash or the panel?](#swizdash-or-the-panel)).
 
 - `box upgrade swizdash` installs the swizdash release this fork pins, after `box update`.
 - `box remove swizdash` removes it. The settings backups it made (below) stay in `/var/backups/swizdash`.
