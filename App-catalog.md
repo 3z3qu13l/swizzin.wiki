@@ -17,7 +17,7 @@ Without nginx, most `/<path>/` apps move to a port of their own, printed by the 
 - **Every user, own account**: one copy of the app, where each user logs in with their own swizzin login and sees their own things.
 - **Every user**, **every user, own login**: a tool any user can use, with their own login where it has one.
 - **Master**: one copy, for the master only. Apps with their own user management (Plex, Jellyfin, Emby, Nextcloud, Seerr…) can still give other people accounts from inside the app.
-- **Master, or the owner chosen at install**: the install asks which user owns it, the master by default.
+- **Master, or the owner chosen at install**: the master by default, or another swizzin user named before the install (`SONARR_OWNER=<user> box install sonarr`; `RADARR_OWNER`, `LIDARR_OWNER`, `PROWLARR_OWNER`, `mylar_owner`, `CALIBRE_LIBRARY_USER`).
 - **Server (root)**: part of the server itself, managed by root.
 
 ## Download Clients
